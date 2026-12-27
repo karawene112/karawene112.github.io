@@ -9,6 +9,9 @@
     if (navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl) return;
     if (!/(^|\.)github\.io$/.test(location.hostname)) return; // only the live site, never local tests
     if (/bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent)) return;
+    // The old Layover Logbook copy under /layover/ only forwards to layoverlogbook.com, which counts the visit itself
+    // (and leaves the owner out). Counting it here counted her own home-screen app.
+    if (/^\/layover(\/|$)/.test(location.pathname)) return;
 
     var entry = false;
     try { if (!sessionStorage.getItem("lv")) { entry = true; sessionStorage.setItem("lv", "1"); } } catch (e) { entry = true; }
@@ -20,7 +23,7 @@
     var device = w < 600 ? "phone" : w < 1024 && (navigator.maxTouchPoints || 0) > 0 ? "tablet" : "desktop";
 
     var body = JSON.stringify({
-      p_path: location.pathname,
+      p_path: "/portfolio" + location.pathname,   // kept apart from layoverlogbook.com pages in the same table
       p_ref: ref,
       p_lang: (navigator.language || "").slice(0, 2).toLowerCase(),
       p_device: device,
