@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02060b">
+  <title>AgentK — your AI team, with one lead</title>
+  <meta name="description" content="Give a goal. A lead AI splits it into steps, hands each one to Claude, GPT or Gemini, checks the work and reports back. Watch it happen live.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="hud.css">
+<style>html,body{overflow-x:hidden}@media (max-width:600px){#navCta .link{display:none}}</style>
+</head>
+<body>
+  <header class="site-nav">
+    <a class="logo" href="./"><svg class="logo-core" viewBox="0 0 40 40" aria-hidden="true"><circle class="lc-r1" cx="20" cy="20" r="18"/><circle class="lc-r2" cx="20" cy="20" r="13"/><path class="lc-k" d="M16 13v14M16 20.5l7.5-7.5M18.4 18.6l5.6 8.4"/></svg>AgentK</a>
+    <nav>
+      <a href="#demo">Tour</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta" id="navCta">
+      <a class="link" href="https://karawene112.github.io/">By Karawene</a>
+      <a class="btn btn-primary" href="#soon">Coming soon</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <svg class="hero-rings" viewBox="0 0 600 600" aria-hidden="true"><circle class="r4" cx="300" cy="300" r="290"/><circle class="r1" cx="300" cy="300" r="250"/><circle class="r2" cx="300" cy="300" r="205"/><circle class="r3" cx="300" cy="300" r="160"/></svg>
+      <div class="hero-copy">
+        <span class="eyebrow">Claude · GPT · Gemini — working as one team</span>
+        <h1>Your AI team,<br><em>with one lead.</em></h1>
+        <p class="lede">Give AgentK a goal. A lead agent breaks it into steps, hands each one to the model best at it, checks the work, sends weak answers back, and delivers one finished result. You watch it happen live.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#soon">Coming soon</a>
+          <a class="btn btn-ghost btn-lg" href="#demo">▶ Watch the 2-minute tour</a>
+        </div>
+        <p class="fine" id="heroFine">Free plan · AI included · no card needed</p>
+      </div>
+
+      <div class="preview" aria-hidden="true">
+        <div class="pv-bar"><i></i><i></i><i></i><span>Market analysis for a meal-kit startup</span><em>running</em></div>
+        <div class="pv-body">
+          <div class="pv-feed">
+            <div class="pv-msg"><b class="av" style="--c:#4fd8ff">C</b><div><strong>Claude <small>lead</small></strong><p>I've split this into 3 steps. <span class="mention">@Gemini</span> take <b>Research the market</b>.</p></div></div>
+            <div class="pv-msg"><b class="av" style="--c:#38bdf8">G</b><div><strong>Gemini</strong><p class="pv-card">Market size, 6 competitors, delivery pricing in Doha…</p></div></div>
+            <div class="pv-msg"><b class="av" style="--c:#4fd8ff">C</b><div><strong>Claude <small>review</small></strong><p><span class="ok">✓ Approved</span> Research the market</p></div></div>
+            <div class="pv-msg"><b class="av" style="--c:#4fd8ff">C</b><div><strong>Claude <small>lead</small></strong><p><span class="mention">@GPT</span> take <b>Model the unit economics</b>.</p></div></div>
+            <div class="pv-typing"><span class="dots"><i></i><i></i><i></i></span> GPT is working on Model the unit economics</div>
+          </div>
+          <div class="pv-board">
+            <div class="pv-ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="#27323e" stroke-width="6"/><circle cx="42" cy="42" r="34" fill="none" stroke="#4fd8ff" stroke-width="6" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="142" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle">33%</text></svg></div>
+            <div class="pv-step done">Research the market<span>done</span></div>
+            <div class="pv-step live">Unit economics<span>working</span></div>
+            <div class="pv-step">Write the report<span>waiting</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <h2>See it in action</h2>
+      <p class="section-sub">A two-minute tour: giving the team a goal, watching it work, building a website, and the 3D Station.</p>
+      <div class="demo-video">
+        <video src="media/agentk-demo.mp4" poster="media/agentk-demo-poster.jpg" controls preload="none" playsinline width="1920" height="1080"></video>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <h2>How it works</h2>
+      <div class="steps3">
+        <div class="s3"><span class="num">1</span><h3>Sign up</h3><p>Claude, GPT and Gemini are ready on every plan, with monthly AI credits included. No other accounts needed. Prefer your own API keys? Switch in Settings.</p></div>
+        <div class="s3"><span class="num">2</span><h3>Give the team a goal</h3><p>"Compare three BI tools and recommend one." The lead plans the steps, works out what depends on what, and runs independent steps in parallel.</p></div>
+        <div class="s3"><span class="num">3</span><h3>Get checked work</h3><p>Every result is reviewed before it's used. Weak answers go back to a different model with feedback. You get one clear final report.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Built for real work</h2>
+      <div class="features">
+        <div class="feature"><h3>Build mode</h3><p>Describe a website, an app or a script. The team writes the real files, reviews them, and hands you a live preview and a .zip to download.</p></div>
+        <div class="feature"><h3>Smart delegation</h3><p>Each step goes to the model that's best at it, cheapest for it, and has budget left today.</p></div>
+        <div class="feature"><h3>Quality control</h3><p>A lead agent reviews every piece and retries with feedback, so mistakes get caught before you see them.</p></div>
+        <div class="feature"><h3>Live board</h3><p>Watch the plan, who's on what, retries and progress update in real time, like a team chat.</p></div>
+        <div class="feature"><h3>Shared memory</h3><p>Finished work is saved and recalled by meaning, so the team builds on what it already knows.</p></div>
+        <div class="feature"><h3>Talk to any agent</h3><p>Message Claude, GPT or Gemini directly, with your team's memory as context.</p></div>
+        <div class="feature"><h3>Arabic, French, English</h3><p>Write in any language. Text direction and replies follow you.</p></div>
+        <div class="feature"><h3>Web search with sources</h3><p>Agents look up current facts and cite every claim. Each citation links to the real page, so you can check it in one tap.</p></div>
+        <div class="feature"><h3>Cross-check mode</h3><p>Claude, GPT and Gemini answer the same question on their own. The lead compares them, flags every disagreement and tells you how confident it is.</p></div>
+        <div class="feature"><h3>AI included, no surprises</h3><p>Every plan comes with AI credits and a hard limit, so you never pay more than your plan. Or bring your own keys.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2>Simple pricing</h2>
+      <p class="section-sub" id="pricingSub">Every plan includes AI credits for Claude, GPT and Gemini. No other accounts needed.</p>
+      <div class="pricing" id="pricing-cards">
+    <div class="price-card ">
+      
+      <h3>Free</h3>
+      <div class="price"><strong>$0</strong><span>/ month</span></div>
+      <ul><li>20 team runs / month</li><li>50 AI credits / month included</li><li>Claude, GPT &amp; Gemini working together</li><li>Live board &amp; shared memory</li></ul>
+      <a class="btn btn-ghost" href="#soon">Coming soon</a>
+    </div>
+    <div class="price-card featured">
+      <span class="tag">Most popular</span>
+      <h3>Pro</h3>
+      <div class="price"><strong>$19</strong><span>/ month</span></div>
+      <ul><li>500 team runs / month</li><li>800 AI credits / month included</li><li>3 runs at the same time</li><li>Everything in Free</li><li>Priority support</li></ul>
+      <a class="btn btn-primary" href="#soon">Coming soon</a>
+    </div>
+    <div class="price-card ">
+      
+      <h3>Team</h3>
+      <div class="price"><strong>$49</strong><span>/ month</span></div>
+      <ul><li>2,000 team runs / month</li><li>2,500 AI credits / month included</li><li>6 runs at the same time</li><li>Everything in Pro</li></ul>
+      <a class="btn btn-ghost" href="#soon">Coming soon</a>
+    </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <h2>Questions</h2>
+      <details><summary>Do I need my own AI accounts or API keys?</summary><p>No. Every plan includes AI credits: just sign up and give the team a goal. Advanced users can switch to their own API keys in Settings and pay the providers directly instead.</p></details>
+      <details><summary>What are AI credits?</summary><p>Each model reply and web search uses a few credits, depending on its length. Your plan includes a monthly amount; when it runs out the team pauses until next month, or you can upgrade or add credits. You're never charged more than your plan.</p></details>
+      <details><summary>How are my keys stored?</summary><p>Encrypted with AES-256-GCM before they touch the database. They're never shown again after you save them, only a short hint so you can recognise them.</p></details>
+      <details><summary>What counts as a run?</summary><p>One goal you give the team, however many steps and agents it uses. Messaging an agent directly doesn't count.</p></details>
+      <details><summary>Can I cancel anytime?</summary><p>Yes. Manage or cancel your subscription from Settings. You keep your plan until the end of the period you paid for.</p></details>
+    </section>
+    <section class="section" id="soon">
+      <h2>Coming soon</h2>
+      <p class="section-sub">AgentK is in private testing. Public sign-up opens soon.</p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span class="logo small"><svg class="logo-core" viewBox="0 0 40 40" aria-hidden="true"><circle class="lc-r1" cx="20" cy="20" r="18"/><circle class="lc-r2" cx="20" cy="20" r="13"/><path class="lc-k" d="M16 13v14M16 20.5l7.5-7.5M18.4 18.6l5.6 8.4"/></svg>AgentK</span>
+    <span>© <span id="year"></span> AgentK</span>
+  </footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>

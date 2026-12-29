@@ -1,0 +1,156 @@
+/* AgentK holographic HUD layer — shared by the landing page, auth pages and the app.
+   Original design: cyan holo-glass panels, corner brackets, scanlines, arc rings, amber alerts. */
+
+html { background: #02060b; }
+body {
+  background:
+    radial-gradient(1100px 620px at 62% -12%, rgba(79, 216, 255, 0.11), transparent 62%),
+    radial-gradient(900px 520px at -12% 112%, rgba(255, 181, 71, 0.05), transparent 60%),
+    linear-gradient(rgba(79, 216, 255, 0.032) 1px, transparent 1px) 0 0 / 34px 34px,
+    linear-gradient(90deg, rgba(79, 216, 255, 0.032) 1px, transparent 1px) 0 0 / 34px 34px,
+    #02060b;
+  background-attachment: fixed;
+}
+/* scanlines + a slow sweep */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60;
+  background: repeating-linear-gradient(0deg, rgba(160, 230, 255, 0.022) 0 1px, transparent 1px 3px);
+  mix-blend-mode: screen;
+}
+body::before {
+  content: ""; position: fixed; left: 0; right: 0; top: -20%; height: 18%; pointer-events: none; z-index: 59;
+  background: linear-gradient(180deg, transparent, rgba(79, 216, 255, 0.035), transparent);
+  animation: hud-sweep 9s linear infinite;
+}
+@keyframes hud-sweep { to { transform: translateY(700%); } }
+
+::selection { background: rgba(79, 216, 255, 0.35); color: #fff; }
+
+/* ---------- logo core (rotating arcs + K) ---------- */
+.logo-core { width: 26px; height: 26px; flex: none; overflow: visible; filter: drop-shadow(0 0 6px rgba(79, 216, 255, 0.55)); }
+.logo-core .lc-r1 { fill: none; stroke: #4fd8ff; stroke-width: 1.6; stroke-dasharray: 6 4 18 4; transform-origin: 20px 20px; animation: lc-spin 9s linear infinite; }
+.logo-core .lc-r2 { fill: none; stroke: #ffb547; stroke-width: 1.4; stroke-dasharray: 22 12; transform-origin: 20px 20px; animation: lc-spin 6s linear infinite reverse; opacity: 0.9; }
+.logo-core .lc-k { fill: none; stroke: #dcf5ff; stroke-width: 2.4; stroke-linecap: square; }
+@keyframes lc-spin { to { transform: rotate(360deg); } }
+.brand-name, .logo { letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+.brand-name { text-shadow: 0 0 10px rgba(79, 216, 255, 0.5); }
+
+/* ---------- HUD labels ---------- */
+.nav-heading, .panel-title, .eyebrow, .set-card > h3, .section h2 + .section-sub, .usage-top, .hud-label {
+  font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.16em;
+}
+.nav-heading::before, .panel-title::before { content: "// "; color: var(--amber); opacity: 0.8; }
+.set-card > h3 { font-size: 12.5px; color: var(--accent); text-shadow: var(--glow); }
+.set-card > h3::before { content: "▸ "; color: var(--amber); }
+
+/* ---------- holo-glass panels with corner brackets ---------- */
+.set-card, .card, .step, .auth-card, .price-card, .s3, .feature, .plan-card, .mem-item, .composer, .preview, .station-hud.bottom, .example {
+  --br: rgba(79, 216, 255, 0.75);
+  --bl: 11px;
+  background:
+    linear-gradient(var(--br), var(--br)) top left / var(--bl) 1.5px no-repeat,
+    linear-gradient(var(--br), var(--br)) top left / 1.5px var(--bl) no-repeat,
+    linear-gradient(var(--br), var(--br)) top right / var(--bl) 1.5px no-repeat,
+    linear-gradient(var(--br), var(--br)) top right / 1.5px var(--bl) no-repeat,
+    linear-gradient(var(--br), var(--br)) bottom left / var(--bl) 1.5px no-repeat,
+    linear-gradient(var(--br), var(--br)) bottom left / 1.5px var(--bl) no-repeat,
+    linear-gradient(var(--br), var(--br)) bottom right / var(--bl) 1.5px no-repeat,
+    linear-gradient(var(--br), var(--br)) bottom right / 1.5px var(--bl) no-repeat,
+    linear-gradient(180deg, rgba(79, 216, 255, 0.05), rgba(79, 216, 255, 0.01)),
+    var(--panel);
+  backdrop-filter: blur(6px);
+  border-radius: 4px;
+}
+.step { --bl: 8px; }
+.card.report, .price-card.featured, .plan-card.current, .step.running, .step.review {
+  --br: rgba(255, 181, 71, 0.9);
+  box-shadow: 0 0 0 1px rgba(79, 216, 255, 0.22), 0 0 24px rgba(79, 216, 255, 0.10);
+}
+.step.done { --br: rgba(92, 242, 176, 0.7); }
+.step.failed { --br: rgba(255, 90, 106, 0.85); }
+.card.collapsed::after { background: linear-gradient(transparent, rgba(7, 19, 30, 0.98)); }
+
+/* ---------- sidebar / topbar ---------- */
+.sidebar { background: linear-gradient(180deg, rgba(5, 14, 22, 0.92), rgba(3, 9, 15, 0.92)); border-right: 1px solid transparent; border-image: linear-gradient(180deg, transparent, rgba(79, 216, 255, 0.45), transparent) 1; }
+.board { background: linear-gradient(180deg, rgba(5, 14, 22, 0.9), rgba(3, 9, 15, 0.9)); border-left: 1px solid transparent; border-image: linear-gradient(180deg, transparent, rgba(79, 216, 255, 0.4), transparent) 1; }
+.topbar { position: relative; border-bottom: 1px solid transparent; border-image: linear-gradient(90deg, transparent, rgba(79, 216, 255, 0.55) 30%, rgba(255, 181, 71, 0.5) 70%, transparent) 1; }
+.topbar h1 { letter-spacing: 0.02em; }
+.nav-item { position: relative; border-radius: 3px; }
+.nav-item.active { background: linear-gradient(90deg, rgba(79, 216, 255, 0.16), transparent); color: #fff; }
+.nav-item.active::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; background: var(--accent); box-shadow: var(--glow); }
+.hud-readout { font: 10.5px var(--mono); letter-spacing: 0.12em; color: var(--muted); display: flex; gap: 12px; align-items: center; text-transform: uppercase; white-space: nowrap; }
+.hud-readout b { color: var(--accent); font-weight: 600; text-shadow: var(--glow); }
+.hud-readout .amber { color: var(--amber); text-shadow: 0 0 10px rgba(255, 181, 71, 0.5); }
+
+/* ---------- controls ---------- */
+.btn { border-radius: 2px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; font-size: 12px; clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px); }
+.btn-primary {
+  background: linear-gradient(180deg, rgba(79, 216, 255, 0.32), rgba(79, 216, 255, 0.14));
+  color: #e9fbff; border: 1px solid rgba(79, 216, 255, 0.8);
+  text-shadow: 0 0 8px rgba(79, 216, 255, 0.8); box-shadow: inset 0 0 14px rgba(79, 216, 255, 0.25);
+}
+.btn-primary:hover { background: linear-gradient(180deg, rgba(79, 216, 255, 0.48), rgba(79, 216, 255, 0.22)); filter: none; }
+.send { clip-path: none; border-radius: 50%; }
+.chip { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; font-size: 10.5px; border-radius: 2px; }
+.chip.on { background: rgba(79, 216, 255, 0.2); color: #fff; border: 1px solid var(--accent); text-shadow: var(--glow); box-shadow: 0 0 12px rgba(79, 216, 255, 0.25); }
+.pill { border-radius: 2px; font-family: var(--mono); letter-spacing: 0.08em; }
+.composer:focus-within { box-shadow: 0 0 0 1px rgba(79, 216, 255, 0.5), 0 0 26px rgba(79, 216, 255, 0.12); }
+.fld input, .settings select, .inline-form input, .search, .field input { border-radius: 2px; background: rgba(2, 8, 14, 0.8); }
+.fld input:focus, .field input:focus, .search:focus { box-shadow: 0 0 0 1px rgba(79, 216, 255, 0.5), 0 0 14px rgba(79, 216, 255, 0.2); }
+
+/* hexagon agent badges */
+.avatar { border-radius: 0; border: none; clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 34%, transparent), color-mix(in srgb, var(--c) 12%, transparent)); }
+.avatar.lead::after { right: 2px; top: -2px; color: var(--amber); }
+
+/* ---------- messages ---------- */
+.msg-name { letter-spacing: 0.03em; }
+.msg-tag { border-radius: 2px; text-transform: uppercase; letter-spacing: 0.08em; }
+.mention { border-radius: 2px; text-shadow: var(--glow); }
+.typing { color: var(--amber); font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; }
+.typing strong { color: #ffd79a; }
+.typing-dots i { background: var(--amber); }
+.ring-fill { filter: drop-shadow(0 0 6px rgba(79, 216, 255, 0.7)); }
+.dot.running, .dot.planning, .dot.synthesizing, .dot.working { background: var(--amber); }
+.bar > i { box-shadow: 0 0 8px var(--c, var(--accent)); }
+
+/* ---------- boot sequence ---------- */
+.boot {
+  pointer-events: none;
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #02060b;
+  animation: boot-out 0.5s ease 1.9s forwards;
+}
+.boot-inner { display: flex; flex-direction: column; align-items: center; gap: 18px; font: 12px var(--mono); letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; }
+.boot svg { width: 92px; height: 92px; }
+.boot .lines { display: flex; flex-direction: column; gap: 6px; min-width: 300px; }
+.boot .lines span { opacity: 0; animation: boot-line 0.25s ease forwards; display: flex; justify-content: space-between; gap: 16px; }
+.boot .lines span b { color: var(--ok); font-weight: 600; }
+.boot .lines span:nth-child(1) { animation-delay: 0.15s; }
+.boot .lines span:nth-child(2) { animation-delay: 0.5s; }
+.boot .lines span:nth-child(3) { animation-delay: 0.85s; }
+.boot .lines span:nth-child(4) { animation-delay: 1.2s; }
+@keyframes boot-line { to { opacity: 1; } }
+@keyframes boot-out { to { opacity: 0; visibility: hidden; } }
+
+/* ---------- landing extras ---------- */
+.hero { position: relative; isolation: isolate; }
+.hero-rings { position: absolute; right: -6%; top: 50%; width: 620px; height: 620px; transform: translateY(-50%); pointer-events: none; opacity: 0.55; z-index: -1; }
+.hero-rings circle { fill: none; transform-origin: 300px 300px; }
+.hero-rings .r1 { stroke: rgba(79, 216, 255, 0.35); stroke-width: 1; stroke-dasharray: 2 6; animation: lc-spin 60s linear infinite; }
+.hero-rings .r2 { stroke: rgba(79, 216, 255, 0.5); stroke-width: 2; stroke-dasharray: 120 40 20 40; animation: lc-spin 40s linear infinite reverse; }
+.hero-rings .r3 { stroke: rgba(255, 181, 71, 0.45); stroke-width: 1.5; stroke-dasharray: 60 90; animation: lc-spin 25s linear infinite; }
+.hero-rings .r4 { stroke: rgba(79, 216, 255, 0.25); stroke-width: 8; stroke-dasharray: 1 7; animation: lc-spin 90s linear infinite reverse; }
+.hero h1 { text-shadow: 0 0 30px rgba(79, 216, 255, 0.35); }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.site-nav { background: rgba(2, 6, 11, 0.8); border-bottom: 1px solid transparent; border-image: linear-gradient(90deg, transparent, rgba(79, 216, 255, 0.5), transparent) 1; }
+.num { border-radius: 2px; background: transparent; color: var(--amber); border: 1px solid rgba(255, 181, 71, 0.6); }
+.tag { border-radius: 2px; background: var(--amber); color: #1a0f00; }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { display: none; }
+  .boot { display: none; }
+}
+@media (max-width: 760px) {
+  .hud-readout .hide-sm { display: none; }
+  .hero-rings { width: 420px; height: 420px; right: -30%; top: 30%; }
+}
