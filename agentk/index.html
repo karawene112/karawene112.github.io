@@ -13,7 +13,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="hud.css">
-<style>html,body{overflow-x:hidden}@media (max-width:600px){#navCta .link{display:none}}</style>
+<style>html,body{overflow-x:hidden}@media (max-width:600px){#navCta .link{display:none}}.dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:8px 0 22px}
+.dl-card{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid var(--line-2,rgba(79,216,255,.35));border-radius:8px;background:rgba(79,216,255,.06);color:inherit;text-decoration:none;transition:border-color .15s,background .15s}
+.dl-card:hover,.dl-card:focus-visible{border-color:#4fd8ff;background:rgba(79,216,255,.12)}
+.dl-card b{font-size:18px;color:#eaf8ff}.dl-card span{color:var(--muted,#8aa)}.dl-card em{font-style:normal;font-family:var(--mono,monospace);font-size:12px;color:#4fd8ff}
+.dl-steps{margin:0 0 14px;padding-left:20px;line-height:1.7;color:var(--text,#dbe9f2)}
+</style>
 </head>
 <body>
   <header class="site-nav">
@@ -26,7 +31,7 @@
     </nav>
     <div class="nav-cta" id="navCta">
       <a class="link" href="https://karawene112.github.io/">By Karawene</a>
-      <a class="btn btn-primary" href="#soon">Coming soon</a>
+      <a class="btn btn-primary" href="#download">Download</a>
     </div>
   </header>
 
@@ -38,7 +43,7 @@
         <h1>Your AI team,<br><em>with one lead.</em></h1>
         <p class="lede">Give AgentK a goal. A lead agent breaks it into steps, hands each one to the model best at it, checks the work, sends weak answers back, and delivers one finished result. You watch it happen live.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="#soon">Coming soon</a>
+          <a class="btn btn-primary btn-lg" href="#download">Download free</a>
           <a class="btn btn-ghost btn-lg" href="#demo">▶ Watch the 2-minute tour</a>
         </div>
         <p class="fine" id="heroFine">Free plan · AI included · no card needed</p>
@@ -106,21 +111,21 @@
       <h3>Free</h3>
       <div class="price"><strong>$0</strong><span>/ month</span></div>
       <ul><li>20 team runs / month</li><li>50 AI credits / month included</li><li>Claude, GPT &amp; Gemini working together</li><li>Live board &amp; shared memory</li></ul>
-      <a class="btn btn-ghost" href="#soon">Coming soon</a>
+      <a class="btn btn-ghost" href="#download">Online soon</a>
     </div>
     <div class="price-card featured">
       <span class="tag">Most popular</span>
       <h3>Pro</h3>
       <div class="price"><strong>$19</strong><span>/ month</span></div>
       <ul><li>500 team runs / month</li><li>800 AI credits / month included</li><li>3 runs at the same time</li><li>Everything in Free</li><li>Priority support</li></ul>
-      <a class="btn btn-primary" href="#soon">Coming soon</a>
+      <a class="btn btn-primary" href="#download">Online soon</a>
     </div>
     <div class="price-card ">
       
       <h3>Team</h3>
       <div class="price"><strong>$49</strong><span>/ month</span></div>
       <ul><li>2,000 team runs / month</li><li>2,500 AI credits / month included</li><li>6 runs at the same time</li><li>Everything in Pro</li></ul>
-      <a class="btn btn-ghost" href="#soon">Coming soon</a>
+      <a class="btn btn-ghost" href="#download">Online soon</a>
     </div>
       </div>
     </section>
@@ -133,9 +138,20 @@
       <details><summary>What counts as a run?</summary><p>One goal you give the team, however many steps and agents it uses. Messaging an agent directly doesn't count.</p></details>
       <details><summary>Can I cancel anytime?</summary><p>Yes. Manage or cancel your subscription from Settings. You keep your plan until the end of the period you paid for.</p></details>
     </section>
-    <section class="section" id="soon">
-      <h2>Coming soon</h2>
-      <p class="section-sub">AgentK is in private testing. Public sign-up opens soon.</p>
+    <section class="section" id="download">
+      <h2>Download AgentK</h2>
+      <p class="section-sub">Free desktop app. Everything it needs is inside: download, open, and start.</p>
+      <div class="dl-grid">
+        <a class="dl-card" href="download/AgentK-Setup.exe" download><b>Windows</b><span>Windows 10 or 11 · 34 MB</span><em>AgentK-Setup.exe</em></a>
+        <a class="dl-card" href="download/AgentK-Mac-AppleSilicon.zip" download><b>Mac with Apple chip</b><span>M1, M2, M3, M4 · 52 MB</span><em>AgentK-Mac-AppleSilicon.zip</em></a>
+        <a class="dl-card" href="download/AgentK-Mac-Intel.zip" download><b>Mac with Intel chip</b><span>Older Macs · 58 MB</span><em>AgentK-Mac-Intel.zip</em></a>
+      </div>
+      <ol class="dl-steps">
+        <li><b>Windows:</b> open AgentK-Setup.exe. If Windows says “Windows protected your PC”, click <b>More info → Run anyway</b>. AgentK then opens from your Start menu or desktop.</li>
+        <li><b>Mac:</b> open the zip and drag AgentK into Applications. The first time, right-click AgentK and choose <b>Open</b>, then <b>Open</b> again.</li>
+        <li>In AgentK, open <b>Settings → API keys</b> and add at least one AI key. Gemini gives a free key at Google AI Studio; Claude and ChatGPT keys come from their developer sites.</li>
+      </ol>
+      <p class="muted small">Your accounts, keys and projects stay on your own computer. The online version with paid plans is coming soon.</p>
     </section>
   </main>
 
